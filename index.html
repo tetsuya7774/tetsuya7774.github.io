@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetsuya7774 - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: white;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* ヘッダー */
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .nav-tab:hover {
+            border-color: #1a1a1a;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1a1a1a;
+        }
+
+        /* ページコンテナ */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ヒーロー */
+        .hero {
+            padding: 80px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button, .btn {
+            padding: 12px 32px;
+            border: 1px solid #1a1a1a;
+            background: white;
+            color: #1a1a1a;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        button.primary {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        button.primary:hover {
+            background: #333;
+        }
+
+        /* フィルター */
+        .portfolio-section {
+            padding: 64px 32px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #666;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .filter-btn:hover {
+            border-color: #1a1a1a;
+        }
+
+        /* ギャラリー */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .work-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            opacity: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .work-card:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .work-card.hidden {
+            display: none;
+        }
+
+        .work-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #ddd;
+        }
+
+        .work-info {
+            padding: 16px;
+        }
+
+        .work-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .work-category {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About セクション */
+        .about-hero {
+            padding: 80px 32px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 32px 64px;
+        }
+
+        .about-intro {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .timeline {
+            margin-bottom: 64px;
+        }
+
+        .timeline-title {
+            font-size: 28px;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 24px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .timeline-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            background: #f5f5f5;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+            border-left: 4px solid #1a1a1a;
+        }
+
+        .highlight p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 64px;
+        }
+
+        .skill-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* セクション区切り */
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 64px 32px;
+        }
+
+        /* お問い合わせセクション */
+        .contact-section {
+            padding: 64px 32px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* フッター */
+        footer {
+            background: #f5f5f5;
+            padding: 48px 32px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: #1a1a1a;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 24px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-tabs {
+                gap: 4px;
+            }
+
+            .nav-tab {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .hero, .about-hero {
+                padding: 40px 16px;
+            }
+
+            .hero h1, .about-hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .portfolio-section {
+                padding: 40px 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 16px;
+            }
+
+            .contact-section {
+                padding: 40px 16px;
+            }
+
+            .divider {
+                margin: 40px 16px;
+            }
+
+            .about-content {
+                padding: 0 16px 40px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-marker {
+                margin-right: 0;
+                margin-bottom: 12px;
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Tetsuya7774</div>
+    <nav>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchPage('portfolio')">Portfolio</button>
+            <button class="nav-tab" onclick="switchPage('about')">About</button>
+        </div>
+    </nav>
+</header>
+
+<!-- PORTFOLIO PAGE -->
+<div id="portfolio" class="page active">
+    <section class="hero">
+        <h1>Creative Portfolio</h1>
+        <p>動画、音楽、イラスト、その他のデジタル作品を紹介しています</p>
+        <div class="hero-buttons">
+            <button class="primary" onclick="document.querySelector('#portfolio .filter-buttons .filter-btn').click()">View Works</button>
+            <button onclick="switchPage('about')">About Me</button>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="portfolio-section">
+        <h2 class="section-title">Works</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterWorks('all')">すべて</button>
+            <button class="filter-btn" onclick="filterWorks('video')">動画</button>
+            <button class="filter-btn" onclick="filterWorks('music')">音楽</button>
+            <button class="filter-btn" onclick="filterWorks('illustration')">イラスト</button>
+            <button class="filter-btn" onclick="filterWorks('other')">その他</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <!-- サンプル作品がここに生成されます -->
+        </div>
+
+        <div id="spotify-player" style="display: none; margin-bottom: 64px; text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 24px; font-weight: 600;">人気曲をSpotifyで再生</h3>
+            <div style="display: flex; justify-content: center;">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/6olAFwAmj5JwCzjsRoRCsP?utm_source=generator" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="portfolio-section">
+        <h2 class="section-title">Instagram</h2>
+        <div style="display: flex; justify-content: center; margin-bottom: 64px;">
+            <div style="width: 100%; max-width: 540px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 40px 32px; text-align: center; color: white;">
+                <div style="font-size: 48px; margin-bottom: 16px;">📷</div>
+                <h3 style="font-size: 24px; margin-bottom: 12px; color: white;">Follow on Instagram</h3>
+                <p style="font-size: 16px; margin-bottom: 24px; color: rgba(255,255,255,0.9);">@7774tetsuya でデジタル作品を毎日発信中</p>
+                <a href="https://www.instagram.com/7774tetsuya" target="_blank" style="display: inline-block; padding: 14px 40px; background: white; color: #667eea; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; transition: all 0.3s; border: none;">
+                    Instagramを開く →
+                </a>
+                <p style="font-size: 13px; margin-top: 20px; color: rgba(255,255,255,0.8);">最新の動画・音楽・イラスト制作をチェック</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="contact-section" id="portfolio-contact">
+        <h2 class="section-title">Contact</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="名前" required>
+            <input type="email" placeholder="メールアドレス" required>
+            <input type="text" placeholder="件名" required>
+            <textarea placeholder="メッセージ" required></textarea>
+            <button type="submit" class="primary">送信</button>
+        </form>
+    </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+    <section class="about-hero">
+        <h1>About Tetsuya</h1>
+    </section>
+
+    <section class="about-content">
+        <div class="about-intro">
+            <p>趣味で始めた音楽・動画制作がライフワークに。毎日の中で、人生経験から学んだ大切なことを表現しています。</p>
+            <p style="margin-top: 16px;">病気と付き合いながら、生きることの価値を見つめ直す日々。その経験が、作品や人間関係に映し出されています。</p>
+        </div>
+
+        <div class="highlight">
+            <p>私の人生経験が、皆さんの生きる上で、少しでも役に立つことを願っています。</p>
+        </div>
+
+        <div class="timeline">
+            <h2 class="timeline-title">My Journey</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">1</div>
+                <div class="timeline-content">
+                    <h3>建築現場監督として社会人スタート</h3>
+                    <p>建築学科を卒業後、ゼネコンに就職。毎日さまざまな職人さんたちと知恵を出し合いながら、現場で実践的な知識を積み重ねていました。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">2</div>
+                <div class="timeline-content">
+                    <h3>急性骨髄性白血病との闘い</h3>
+                    <p>社会人時代、突然の病気告知。「90%以上の確率で死ぬ」と言われた中でも、家族や妻の支えにより、奇跡的に寛解を迎えることができました。毎朝、目覚めるたびに感謝を抱いています。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">3</div>
+                <div class="timeline-content">
+                    <h3>デスクワークへの異動と東京転勤</h3>
+                    <p>建築営業事務を経て、東京本社の人事・労政部へ転勤。労使交渉、施策の策定など、やりがいのある仕事に取り組みました。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">4</div>
+                <div class="timeline-content">
+                    <h3>うつ病と転職の日々</h3>
+                    <p>労政部で3年目にうつ病を発症。その後、約20年間は一般雇用で働きながら、造園業、ゲーム開発、設計事務所、警備員など、様々な職業に挑戦しました。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">5</div>
+                <div class="timeline-content">
+                    <h3>大人の発達障害と向き合う</h3>
+                    <p>発達障害が判明し、その後は障害者雇用の枠で働くことになりました。自分と向き合う中で、人生で本当に大切なことが見えてきました。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">6</div>
+                <div class="timeline-content">
+                    <h3>動画制作でのライフワーク</h3>
+                    <p>現在は、趣味で始めた動画制作がライフワークに。Free Modelさんのプロフィール動画をReelで無料制作中。</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 64px;">
+            <h2 class="timeline-title" style="margin-bottom: 32px;">Current Activities</h2>
+            <div class="skills">
+                <div class="skill-card">
+                    <h3>🎬 動画制作</h3>
+                    <p>プロフィール動画やコンテンツ制作を手掛けています</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🎵 音楽制作</h3>
+                    <p>様々なジャンルの音楽制作に取り組んでいます</p>
+                </div>
+                <div class="skill-card">
+                    <h3>📱 SNS発信</h3>
+                    <p>インスタ、threads、x、サブスタで日々の経験を発信</p>
+                </div>
+                <div class="skill-card">
+                    <h3>💬 ストーリーテリング</h3>
+                    <p>人生経験を通じた思考を発信中</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <p style="margin-bottom: 12px; font-size: 18px;">同じ病と闘っている方々へ</p>
+            <p>どうか希望を捨てず、前を向き続けてほしいと心から願っています。あなたの人生は、それだけで価値があります。</p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="contact-section">
+        <h2 class="section-title">Contact</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="名前" required>
+            <input type="email" placeholder="メールアドレス" required>
+            <input type="text" placeholder="件名" required>
+            <textarea placeholder="メッセージ" required></textarea>
+            <button type="submit" class="primary">送信</button>
+        </form>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Connect</h3>
+            <div class="social-links">
+                <a href="https://www.instagram.com/@7774tetsuya" target="_blank" title="Instagram">📷</a>
+                <a href="https://www.tiktok.com/@tetsuya_7774" target="_blank" title="TikTok">🎵</a>
+                <a href="https://note.com/ready_lilac7029" target="_blank" title="note">📝</a>
+                <a href="mailto:contact@example.com" title="Email">✉</a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <p style="font-size: 14px; color: #666;">
+                <a href="#" onclick="switchPage('portfolio'); return false;" style="color: #666; text-decoration: none;">Portfolio</a><br>
+                <a href="#" onclick="switchPage('about'); return false;" style="color: #666; text-decoration: none;">About</a>
+            </p>
+        </div>
+        <div class="footer-section">
+            <h3>About</h3>
+            <p style="font-size: 14px; color: #666;">
+                Creative works and digital art portfolio
+            </p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Tetsuya7774. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+// サンプル作品データ
+const works = [
+    { id: 1, title: "Motion Design", category: "video", emoji: "🎬" },
+    { id: 2, title: "Beat Production", category: "music", emoji: "🎵" },
+    { id: 3, title: "Character Design", category: "illustration", emoji: "🎨" },
+    { id: 4, title: "Visual Effects", category: "video", emoji: "✨" },
+    { id: 5, title: "Ambient Music", category: "music", emoji: "🎧" },
+    { id: 6, title: "Digital Art", category: "illustration", emoji: "🖌" },
+    { id: 7, title: "Animation", category: "video", emoji: "🎞" },
+    { id: 8, title: "Project Other", category: "other", emoji: "⭐" },
+];
+
+// ページ切り替え
+function switchPage(pageName) {
+    // すべてのページを非表示
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    // タブのアクティブ状態を更新
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // 選択されたページを表示
+    document.getElementById(pageName).classList.add('active');
+    
+    // 対応するタブをアクティブにする
+    event.target.classList.add('active');
+    
+    // ページトップへスクロール
+    window.scrollTo(0, 0);
+}
+
+// ギャラリーを初期化
+function initGallery() {
+    const gallery = document.getElementById('gallery');
+    gallery.innerHTML = works.map(work => `
+        <div class="work-card" data-category="${work.category}">
+            <div class="work-image">${work.emoji}</div>
+            <div class="work-info">
+                <div class="work-title">${work.title}</div>
+                <div class="work-category">${work.category}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// フィルター機能
+function filterWorks(category) {
+    // ボタンのアクティブ状態を更新
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+
+    // Spotify プレイヤーの表示制御
+    const spotifyPlayer = document.getElementById('spotify-player');
+    if (category === 'music') {
+        spotifyPlayer.style.display = 'block';
+    } else {
+        spotifyPlayer.style.display = 'none';
+    }
+
+    // カードを表示/非表示
+    const cards = document.querySelectorAll('.work-card');
+    cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+            card.classList.remove('hidden');
+            setTimeout(() => {
+                card.style.animation = 'fadeIn 0.5s ease-out';
+            }, 0);
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
+// お問い合わせフォーム送信
+function handleSubmit(e) {
+    e.preventDefault();
+    alert('ご入力ありがとうございます。メッセージを受け取りました。');
+    e.target.reset();
+}
+
+// 初期化
+initGallery();
+</script>
+
+</body>
+</html>
